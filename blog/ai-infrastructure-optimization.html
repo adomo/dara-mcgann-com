@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Infrastructure Optimization: Lessons from the Field - Dara McGann</title>
+    <meta name="description" content="How machine learning models can predict infrastructure scaling needs and reduce costs while maintaining performance SLAs.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="../images/favicon.ico">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <ul class="sidebar-menu">
+                <li><a href="../index.html#hero" class="sidebar-link">Home</a></li>
+                <li><a href="../index.html#about" class="sidebar-link">About</a></li>
+                <li><a href="../index.html#experience" class="sidebar-link">Experience</a></li>
+                <li><a href="../index.html#projects" class="sidebar-link">Projects</a></li>
+                <li><a href="../blog.html" class="sidebar-link">Blog</a></li>
+                <li><a href="../index.html#contact" class="sidebar-link">Contact</a></li>
+            </ul>
+            <div class="sidebar-contact">
+                <p>Let's connect</p>
+                <a href="mailto:your.email@example.com">your.email@example.com</a>
+                <div class="sidebar-social">
+                    <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header Navigation -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <span class="logo-text">Dara McGann</span>
+                    </a>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Blog Navigation -->
+        <div class="blog-nav">
+            <a href="../blog.html" class="blog-nav-back">
+                <i class="fas fa-arrow-left"></i>
+                Back to Blog
+            </a>
+        </div>
+
+        <!-- Blog Post Content -->
+        <div class="blog-post" id="blogPost">
+            <!-- Content will be loaded by JavaScript -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Dara McGann. Built with passion for clean, accessible design.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/blog.js"></script>
+    <script>
+        // Load and display the specific blog post
+        document.addEventListener('DOMContentLoaded', async () => {
+            await blogManager.init();
+            
+            // Get the post slug from the filename
+            const slug = 'ai-infrastructure-optimization';
+            const post = blogManager.getPostBySlug(slug);
+            
+            if (post && post.status === 'published') {
+                document.getElementById('blogPost').innerHTML = blogManager.generatePostHtml(post);
+                
+                // Update page title
+                document.title = `${post.title} - Dara McGann`;
+                
+                // Update meta description
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) {
+                    metaDesc.setAttribute('content', post.excerpt);
+                }
+            } else {
+                // Post not found or is draft
+                document.getElementById('blogPost').innerHTML = `
+                    <div style="text-align: center; padding: 4rem 0;">
+                        <h1>Post Not Found</h1>
+                        <p>The post you're looking for doesn't exist or is not yet published.</p>
+                        <a href="../blog.html" class="btn-admin btn-primary">← Back to Blog</a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

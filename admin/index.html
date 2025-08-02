@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Admin - Dara McGann</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/blog.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <h1 class="admin-title">Blog Admin</h1>
+                <div class="admin-actions">
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <img id="userAvatar" class="user-avatar" alt="User Avatar">
+                        <span id="userName" class="user-name"></span>
+                    </div>
+                    <button class="btn-admin btn-primary" id="newPostBtn">
+                        <i class="fas fa-plus"></i> New Post
+                    </button>
+                    <a href="../blog.html" class="btn-admin btn-secondary">
+                        <i class="fas fa-eye"></i> View Blog
+                    </a>
+                    <a href="../index.html" class="btn-admin btn-secondary">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <button class="btn-admin btn-secondary" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Dashboard -->
+        <main class="admin-main">
+            <!-- Stats Dashboard -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="totalPosts">0</div>
+                        <div class="stat-label">Total Posts</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="publishedPosts">0</div>
+                        <div class="stat-label">Published</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="draftPosts">0</div>
+                        <div class="stat-label">Drafts</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="featuredPosts">0</div>
+                        <div class="stat-label">Featured</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posts Management -->
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <h2>Manage Posts</h2>
+                    <div class="admin-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="published">Published</button>
+                        <button class="filter-btn" data-filter="draft">Drafts</button>
+                    </div>
+                </div>
+                
+                <div class="posts-table-container">
+                    <table class="posts-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="postsTableBody">
+                            <!-- Posts will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New/Edit Post Modal -->
+    <div class="modal-overlay" id="postModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">New Post</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="postForm">
+                    <input type="hidden" id="postId">
+                    
+                    <div class="form-group">
+                        <label for="postTitle">Title</label>
+                        <input type="text" id="postTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postExcerpt">Excerpt</label>
+                        <textarea id="postExcerpt" rows="3" placeholder="Brief description of the post..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postTags">Tags (comma-separated)</label>
+                        <input type="text" id="postTags" placeholder="AI, Platform Engineering, Leadership">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postContent">Content (Markdown)</label>
+                        <textarea id="postContent" rows="20" placeholder="Write your post content in Markdown..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="postFeatured">
+                                Featured Post
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="postStatus">Status</label>
+                            <select id="postStatus">
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-admin btn-secondary" id="modalCancel">Cancel</button>
+                <button type="button" class="btn-admin btn-primary" id="savePost">Save Post</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal modal-small">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <button class="modal-close" id="deleteModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this post? This action cannot be undone.</p>
+                <p><strong id="deletePostTitle"></strong></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-admin btn-secondary" id="deleteCancel">Cancel</button>
+                <button type="button" class="btn-admin btn-danger" id="confirmDelete">Delete Post</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/blog.js"></script>
+    <script>
+        // Admin functionality
+        let currentFilter = 'all';
+        let editingPostId = null;
+        let deletePostId = null;
+
+        // Initialize admin
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check authentication first
+            if (!authService.requireAuth()) {
+                return; // Will redirect to login
+            }
+            
+            await blogManager.init();
+            updateStats();
+            renderPostsTable();
+            setupEventListeners();
+            setupUserInterface();
+        });
+
+        function setupEventListeners() {
+            // New post button
+            document.getElementById('newPostBtn').addEventListener('click', () => {
+                openPostModal();
+            });
+
+            // Modal controls
+            document.getElementById('modalClose').addEventListener('click', closePostModal);
+            document.getElementById('modalCancel').addEventListener('click', closePostModal);
+            document.getElementById('savePost').addEventListener('click', savePost);
+
+            // Delete modal controls
+            document.getElementById('deleteModalClose').addEventListener('click', closeDeleteModal);
+            document.getElementById('deleteCancel').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirmDelete').addEventListener('click', confirmDelete);
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderPostsTable();
+                });
+            });
+
+            // Close modals on overlay click
+            document.getElementById('postModal').addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) closePostModal();
+            });
+            document.getElementById('deleteModal').addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) closeDeleteModal();
+            });
+
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    authService.logout();
+                }
+            });
+        }
+
+        function setupUserInterface() {
+            const user = authService.getCurrentUser();
+            if (user) {
+                // Show user info
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('userAvatar').src = user.picture || '';
+                document.getElementById('userName').textContent = user.name || user.email;
+            }
+        }
+
+        function updateStats() {
+            const allPosts = blogManager.getAllPosts();
+            const published = blogManager.getPublishedPosts();
+            const drafts = blogManager.getDrafts();
+            const featured = blogManager.getFeaturedPosts();
+
+            document.getElementById('totalPosts').textContent = allPosts.length;
+            document.getElementById('publishedPosts').textContent = published.length;
+            document.getElementById('draftPosts').textContent = drafts.length;
+            document.getElementById('featuredPosts').textContent = featured.length;
+        }
+
+        function renderPostsTable() {
+            const tbody = document.getElementById('postsTableBody');
+            let posts = blogManager.getAllPosts();
+
+            // Apply filter
+            if (currentFilter === 'published') {
+                posts = blogManager.getPublishedPosts();
+            } else if (currentFilter === 'draft') {
+                posts = blogManager.getDrafts();
+            }
+
+            tbody.innerHTML = posts.map(post => `
+                <tr>
+                    <td>
+                        <div class="post-title">
+                            ${post.title}
+                            ${post.featured ? '<span class="featured-badge">Featured</span>' : ''}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge status-${post.status}">${post.status}</span>
+                    </td>
+                    <td>${blogManager.formatDate(post.created_at)}</td>
+                    <td>${blogManager.formatDate(post.updated_at)}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editPost('${post.id}')" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action btn-preview" onclick="previewPost('${post.id}')" title="Preview">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-action btn-toggle" onclick="toggleStatus('${post.id}')" title="${post.status === 'published' ? 'Unpublish' : 'Publish'}">
+                                <i class="fas fa-${post.status === 'published' ? 'eye-slash' : 'check'}"></i>
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deletePost('${post.id}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openPostModal(post = null) {
+            const modal = document.getElementById('postModal');
+            const form = document.getElementById('postForm');
+            
+            if (post) {
+                // Edit mode
+                document.getElementById('modalTitle').textContent = 'Edit Post';
+                document.getElementById('postId').value = post.id;
+                document.getElementById('postTitle').value = post.title;
+                document.getElementById('postExcerpt').value = post.excerpt;
+                document.getElementById('postTags').value = post.tags.join(', ');
+                document.getElementById('postContent').value = post.content;
+                document.getElementById('postFeatured').checked = post.featured;
+                document.getElementById('postStatus').value = post.status;
+                editingPostId = post.id;
+            } else {
+                // New post mode
+                document.getElementById('modalTitle').textContent = 'New Post';
+                form.reset();
+                document.getElementById('postId').value = '';
+                editingPostId = null;
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closePostModal() {
+            document.getElementById('postModal').classList.remove('active');
+            editingPostId = null;
+        }
+
+        async function savePost() {
+            const form = document.getElementById('postForm');
+            const formData = new FormData(form);
+            
+            const post = {
+                id: document.getElementById('postId').value || null,
+                title: document.getElementById('postTitle').value,
+                excerpt: document.getElementById('postExcerpt').value,
+                content: document.getElementById('postContent').value,
+                tags: document.getElementById('postTags').value.split(',').map(tag => tag.trim()).filter(tag => tag),
+                featured: document.getElementById('postFeatured').checked,
+                status: document.getElementById('postStatus').value,
+                author: 'Dara McGann'
+            };
+
+            if (!post.title || !post.content) {
+                alert('Title and content are required');
+                return;
+            }
+
+            try {
+                await blogManager.savePost(post);
+                closePostModal();
+                updateStats();
+                renderPostsTable();
+                
+                // Show success message
+                showMessage('Post saved successfully!', 'success');
+            } catch (error) {
+                console.error('Error saving post:', error);
+                showMessage('Error saving post', 'error');
+            }
+        }
+
+        function editPost(id) {
+            const post = blogManager.getPostBySlug(id) || blogManager.getAllPosts().find(p => p.id === id);
+            if (post) {
+                openPostModal(post);
+            }
+        }
+
+        function previewPost(id) {
+            // For now, just open in new tab - could be enhanced to show preview modal
+            const post = blogManager.getAllPosts().find(p => p.id === id);
+            if (post) {
+                // Create a temporary preview
+                const previewWindow = window.open('', '_blank');
+                const previewHtml = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Preview: ${post.title}</title>
+                        <link rel="stylesheet" href="../css/styles.css">
+                        <link rel="stylesheet" href="../css/blog.css">
+                        <style>
+                            body { padding: 2rem; }
+                            .preview-header { 
+                                background: var(--accent-yellow); 
+                                padding: 1rem; 
+                                text-align: center; 
+                                margin-bottom: 2rem;
+                                border-radius: var(--radius-md);
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="preview-header">
+                            <strong>PREVIEW MODE</strong> - This is how your post will look when published
+                        </div>
+                        ${blogManager.generatePostHtml(post)}
+                    </body>
+                    </html>
+                `;
+                previewWindow.document.write(previewHtml);
+            }
+        }
+
+        async function toggleStatus(id) {
+            const post = blogManager.getAllPosts().find(p => p.id === id);
+            if (post) {
+                if (post.status === 'published') {
+                    await blogManager.unpublishPost(id);
+                    showMessage('Post unpublished', 'success');
+                } else {
+                    await blogManager.publishPost(id);
+                    showMessage('Post published!', 'success');
+                }
+                updateStats();
+                renderPostsTable();
+            }
+        }
+
+        function deletePost(id) {
+            const post = blogManager.getAllPosts().find(p => p.id === id);
+            if (post) {
+                deletePostId = id;
+                document.getElementById('deletePostTitle').textContent = post.title;
+                document.getElementById('deleteModal').classList.add('active');
+            }
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            deletePostId = null;
+        }
+
+        async function confirmDelete() {
+            if (deletePostId) {
+                try {
+                    await blogManager.deletePost(deletePostId);
+                    closeDeleteModal();
+                    updateStats();
+                    renderPostsTable();
+                    showMessage('Post deleted', 'success');
+                } catch (error) {
+                    console.error('Error deleting post:', error);
+                    showMessage('Error deleting post', 'error');
+                }
+            }
+        }
+
+        function showMessage(message, type = 'info') {
+            // Simple message system - could be enhanced
+            const messageEl = document.createElement('div');
+            messageEl.className = `admin-message admin-message-${type}`;
+            messageEl.textContent = message;
+            messageEl.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background: var(--accent-${type === 'success' ? 'green' : type === 'error' ? 'orange' : 'cyan'});
+                color: var(--text-primary);
+                border-radius: var(--radius-md);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(messageEl);
+            
+            setTimeout(() => {
+                messageEl.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => messageEl.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

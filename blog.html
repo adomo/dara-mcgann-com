@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Dara McGann</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <ul class="sidebar-menu">
+                <li><a href="index.html#hero" class="sidebar-link">Home</a></li>
+                <li><a href="index.html#about" class="sidebar-link">About</a></li>
+                <li><a href="index.html#experience" class="sidebar-link">Experience</a></li>
+                <li><a href="index.html#projects" class="sidebar-link">Projects</a></li>
+                <li><a href="blog.html" class="sidebar-link">Blog</a></li>
+                <li><a href="index.html#contact" class="sidebar-link">Contact</a></li>
+            </ul>
+            <div class="sidebar-contact">
+                <p>Let's connect</p>
+                <a href="mailto:your.email@example.com">your.email@example.com</a>
+                <div class="sidebar-social">
+                    <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header Navigation -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <span class="logo-text">Dara McGann</span>
+                    </a>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Blog Content -->
+        <div class="blog-container">
+            <!-- Blog Header -->
+            <header class="blog-header">
+                <h1 class="blog-title">Thoughts & Insights</h1>
+                <p class="blog-subtitle">
+                    Exploring the intersection of technology leadership, AI innovation, and 
+                    the future of platform engineering through real-world experiences and strategic thinking.
+                </p>
+                <div class="blog-divider"></div>
+            </header>
+
+            <!-- Blog Controls -->
+            <div class="blog-controls">
+                <div class="blog-search">
+                    <input type="text" placeholder="Search posts..." id="blogSearch">
+                </div>
+                <div class="blog-filters">
+                    <a href="#" class="blog-filter active" data-filter="all">All Posts</a>
+                    <a href="#" class="blog-filter" data-filter="AI">AI</a>
+                    <a href="#" class="blog-filter" data-filter="Platform Engineering">Platform</a>
+                    <a href="#" class="blog-filter" data-filter="Leadership">Leadership</a>
+                </div>
+            </div>
+
+            <!-- Blog Posts -->
+            <div class="blog-posts-grid" id="blogPosts">
+                <!-- Posts will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="blogEmpty" class="blog-empty" style="display: none;">
+                <p>No posts found matching your criteria.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Dara McGann. Built with passion for clean, accessible design.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script src="js/blog.js"></script>
+    <script>
+        // Blog page functionality
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Initialize blog page
+        document.addEventListener('DOMContentLoaded', async () => {
+            await blogManager.init();
+            renderPosts();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.getElementById('blogSearch');
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderPosts();
+            });
+
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.blog-filter');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update active filter
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    currentFilter = button.dataset.filter;
+                    renderPosts();
+                });
+            });
+        }
+
+        function renderPosts() {
+            const postsContainer = document.getElementById('blogPosts');
+            const emptyState = document.getElementById('blogEmpty');
+            
+            let posts = blogManager.getPublishedPosts();
+            
+            // Apply search filter
+            if (searchQuery) {
+                posts = blogManager.searchPosts(searchQuery);
+            }
+            
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                posts = posts.filter(post => post.tags.includes(currentFilter));
+            }
+            
+            if (posts.length === 0) {
+                postsContainer.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            postsContainer.style.display = 'flex';
+            emptyState.style.display = 'none';
+            
+            postsContainer.innerHTML = posts.map(post => {
+                const cardHtml = blogManager.generatePostCardHtml(post);
+                return post.featured ? 
+                    cardHtml.replace('class="blog-card"', 'class="blog-card blog-featured"') : 
+                    cardHtml;
+            }).join('');
+        }
+
+        // Add animation observer for blog cards
+        const blogObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe blog cards after they're rendered
+        function observeBlogCards() {
+            document.querySelectorAll('.blog-card').forEach((card, index) => {
+                card.classList.add('fade-in');
+                card.style.transitionDelay = `${index * 0.1}s`;
+                blogObserver.observe(card);
+            });
+        }
+
+        // Re-observe cards when posts are re-rendered
+        const originalRenderPosts = renderPosts;
+        renderPosts = function() {
+            originalRenderPosts();
+            setTimeout(observeBlogCards, 100);
+        };
+    </script>
+</body>
+</html>

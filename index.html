@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dara McGann - Senior Engineering Manager & AI Enthusiast</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <ul class="sidebar-menu">
+                <li><a href="#hero" class="sidebar-link">Home</a></li>
+                <li><a href="#about" class="sidebar-link">About</a></li>
+                <li><a href="#experience" class="sidebar-link">Experience</a></li>
+                <li><a href="#projects" class="sidebar-link">Projects</a></li>
+                <li><a href="blog.html" class="sidebar-link">Blog</a></li>
+                <li><a href="#contact" class="sidebar-link">Contact</a></li>
+            </ul>
+            <div class="sidebar-contact">
+                <p>Let's connect</p>
+                <a href="mailto:your.email@example.com">your.email@example.com</a>
+                <div class="sidebar-social">
+                    <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header Navigation -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text"><img src="images/android-chrome-192x192.png" alt="D" style="width: 1.5em; height: 1.5em; vertical-align: -0.2em; margin-right: 2px;">ara McGann</span>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <div class="hero-intro">
+                    <h1 class="hero-name">Hello, I'm <span class="name-highlight"><img src="images/android-chrome-192x192.png" alt="D" style="width: 1.5em; height: 1.5em; vertical-align: -0.2em; margin-right: 2px;">ara</span></h1>
+                    <div class="hero-roles">
+                        <span class="role-prefix">I'm a</span>
+                        <span class="rotating-role" id="rotatingRole">Senior Engineering Manager</span>
+                    </div>
+                    <p class="hero-passion">
+                        Passionate about <span class="passion-highlight">AI</span> and its potential 
+                        for positive global impact through thoughtful technology leadership.
+                    </p>
+                </div>
+                <div class="hero-cta">
+                    <button class="cta-button" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+                        Learn More
+                        <i class="fas fa-arrow-down"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p class="about-paragraph">
+                            With over a decade in the technology sector, I've built a solid career in 
+                            <span class="text-highlight">DevOps</span>, <span class="text-highlight">Site Reliability Engineering (SRE)</span>, 
+                            <span class="text-highlight">Platform Engineering</span>, and <span class="text-highlight">Production Operations</span>. 
+                            I focus on leading engineering teams and managing complex projects, including major cloud migrations.
+                        </p>
+                        <p class="about-paragraph">
+                            My work involves designing and improving digital infrastructures for resilience. I believe that 
+                            effective technology leadership means creating environments where teams can innovate, supported 
+                            by smooth and stable systems. It's about setting up the right foundation so we can build and 
+                            iterate quickly.
+                        </p>
+                        <p class="about-paragraph">
+                            As a technologist, I'm particularly interested in <span class="text-highlight">Artificial Intelligence (AI)</span>. 
+                            I'm convinced that when used thoughtfully, AI can be a powerful tool for good, simplifying complex 
+                            tasks and making technology more intuitive and helpful in our daily lives.
+                        </p>
+                    </div>
+                    <div class="about-skills">
+                        <h3 class="skills-title">Core Expertise</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item">Platform Engineering</div>
+                            <div class="skill-item">Site Reliability Engineering</div>
+                            <div class="skill-item">DevOps & CI/CD</div>
+                            <div class="skill-item">Cloud Migrations</div>
+                            <div class="skill-item">Team Leadership</div>
+                            <div class="skill-item">Production Operations</div>
+                            <div class="skill-item">Infrastructure Design</div>
+                            <div class="skill-item">Artificial Intelligence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2 class="section-title">Experience</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="experience-content">
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-role">Senior Engineering Manager</h3>
+                            <span class="experience-period">2022 - Present</span>
+                        </div>
+                        <h4 class="experience-company">Platform Engineering Team</h4>
+                        <p class="experience-description">
+                            Leading cross-functional engineering teams in designing and implementing scalable 
+                            platform solutions. Focused on cloud-native architectures and developer experience improvements.
+                        </p>
+                        <ul class="experience-achievements">
+                            <li>Orchestrated major cloud migration affecting 50+ microservices</li>
+                            <li>Reduced deployment time by 75% through CI/CD pipeline optimization</li>
+                            <li>Built and led a team of 12 platform engineers</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-role">Site Reliability Engineer Lead</h3>
+                            <span class="experience-period">2019 - 2022</span>
+                        </div>
+                        <h4 class="experience-company">Production Operations</h4>
+                        <p class="experience-description">
+                            Established SRE practices and culture, focusing on system reliability, 
+                            observability, and incident response processes.
+                        </p>
+                        <ul class="experience-achievements">
+                            <li>Improved system uptime from 99.5% to 99.95%</li>
+                            <li>Implemented comprehensive monitoring and alerting systems</li>
+                            <li>Developed disaster recovery procedures and runbooks</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3 class="experience-role">DevOps Engineer</h3>
+                            <span class="experience-period">2016 - 2019</span>
+                        </div>
+                        <h4 class="experience-company">Infrastructure Team</h4>
+                        <p class="experience-description">
+                            Built and maintained CI/CD pipelines, infrastructure as code, and 
+                            automated deployment processes for multiple product teams.
+                        </p>
+                        <ul class="experience-achievements">
+                            <li>Automated infrastructure provisioning using Terraform</li>
+                            <li>Implemented container orchestration with Kubernetes</li>
+                            <li>Established infrastructure security best practices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Projects</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="projects-content">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">AI-Powered Infrastructure Optimization</h3>
+                            <div class="project-links">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <p class="project-description">
+                            Developed machine learning models to predict infrastructure scaling needs, 
+                            reducing costs by 30% while maintaining performance SLAs.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">Kubernetes</span>
+                            <span class="tech-tag">Prometheus</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">Multi-Cloud Platform Migration</h3>
+                            <div class="project-links">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <p class="project-description">
+                            Led the migration of critical services across multiple cloud providers, 
+                            implementing zero-downtime deployment strategies.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">AWS</span>
+                            <span class="tech-tag">GCP</span>
+                            <span class="tech-tag">Terraform</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3 class="project-title">Developer Experience Platform</h3>
+                            <div class="project-links">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <p class="project-description">
+                            Built internal platform tools that reduced developer onboarding time from 
+                            2 weeks to 2 days, improving team productivity significantly.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">GraphQL</span>
+                            <span class="tech-tag">Jenkins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thoughts Section -->
+        <section id="thoughts" class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2 class="section-title">Thoughts & Insights</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="thoughts-content">
+                    <p class="thoughts-intro">
+                        Occasionally, I share thoughts on technology leadership, AI ethics, and the future 
+                        of platform engineering. Here are some topics I'm currently exploring:
+                    </p>
+                    <div class="thought-topics">
+                        <div class="topic-item">
+                            <h4 class="topic-title">AI in Infrastructure Management</h4>
+                            <p class="topic-description">
+                                Exploring how artificial intelligence can revolutionize infrastructure 
+                                monitoring and predictive maintenance.
+                            </p>
+                        </div>
+                        <div class="topic-item">
+                            <h4 class="topic-title">Building Resilient Teams</h4>
+                            <p class="topic-description">
+                                Strategies for creating engineering teams that thrive under pressure 
+                                while maintaining work-life balance.
+                            </p>
+                        </div>
+                        <div class="topic-item">
+                            <h4 class="topic-title">The Future of Platform Engineering</h4>
+                            <p class="topic-description">
+                                How platform engineering is evolving and what it means for 
+                                developer productivity and system reliability.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <h2 class="section-title">Let's Connect</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="contact-content">
+                    <p class="contact-intro">
+                        Interested in discussing technology, AI, or potential collaborations? 
+                        I'm always open to meaningful conversations about the future of engineering.
+                    </p>
+                    <div class="contact-methods">
+                        <a href="mailto:your.email@example.com" class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <span>your.email@example.com</span>
+                        </a>
+                        <a href="#" class="contact-method" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="#" class="contact-method" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Your Name. Built with passion for clean, accessible design.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

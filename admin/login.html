@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Dara McGann</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <h1>Dara McGann</h1>
+                    <p>Blog Admin</p>
+                </div>
+                <div class="login-divider"></div>
+            </div>
+            
+            <div class="login-content">
+                <h2>Welcome Back</h2>
+                <p class="login-subtitle">
+                    Sign in with your authorized Gmail account to access the blog administration panel.
+                </p>
+                
+                <div class="login-form">
+                    <div id="googleSignInButton" class="google-signin-button">
+                        <!-- Google Sign-In button will be rendered here -->
+                    </div>
+                    
+                    <div class="login-info">
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure OAuth 2.0 authentication</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-user-check"></i>
+                            <span>Only authorized accounts can access</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-lock"></i>
+                            <span>Your data stays private and secure</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="login-error" id="loginError" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="errorMessage"></span>
+                </div>
+            </div>
+            
+            <div class="login-footer">
+                <a href="../index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Website
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        // Initialize login page
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check if already authenticated
+            if (authService.checkAuth()) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            try {
+                // Wait for auth service to initialize
+                await authService.init();
+                
+                // Render Google Sign-In button
+                authService.renderSignInButton('googleSignInButton', {
+                    theme: 'outline',
+                    size: 'large',
+                    text: 'signin_with',
+                    shape: 'rectangular',
+                    logo_alignment: 'left'
+                });
+
+            } catch (error) {
+                console.error('Failed to initialize login:', error);
+                showError('Failed to load authentication. Please refresh the page.');
+            }
+        });
+
+        // Listen for authentication events
+        window.addEventListener('auth:login', (event) => {
+            console.log('User logged in:', event.detail);
+            // Redirect will be handled by auth service
+        });
+
+        window.addEventListener('auth:error', (event) => {
+            showError(event.detail || 'Authentication failed');
+        });
+
+        function showError(message) {
+            const errorEl = document.getElementById('loginError');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            errorMessage.textContent = message;
+            errorEl.style.display = 'flex';
+            
+            // Hide error after 5 seconds
+            setTimeout(() => {
+                errorEl.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+
+    <style>
+        /* Login-specific styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(160, 210, 219, 0.1) 100%);
+            padding: var(--spacing-xl);
+        }
+
+        .login-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--text-tertiary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 480px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .login-header {
+            padding: var(--spacing-2xl);
+            text-align: center;
+            background: linear-gradient(135deg, rgba(160, 210, 219, 0.05), rgba(195, 166, 192, 0.05));
+        }
+
+        .login-logo h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .login-logo p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .login-divider {
+            width: 4rem;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+            border-radius: var(--radius-sm);
+            margin: var(--spacing-lg) auto 0;
+        }
+
+        .login-content {
+            padding: var(--spacing-2xl);
+        }
+
+        .login-content h2 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.6;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        .google-signin-button {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .login-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .info-item i {
+            color: var(--accent-cyan);
+            width: 1.2rem;
+            text-align: center;
+        }
+
+        .login-error {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background-color: rgba(229, 124, 88, 0.1);
+            border: 1px solid var(--accent-orange);
+            border-radius: var(--radius-md);
+            color: var(--accent-orange);
+            margin-top: var(--spacing-lg);
+        }
+
+        .login-footer {
+            padding: var(--spacing-xl);
+            border-top: 1px solid var(--text-tertiary);
+            text-align: center;
+            background: rgba(160, 210, 219, 0.02);
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Loading state */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .loading::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--text-tertiary);
+            border-top: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: var(--spacing-md);
+            }
+            
+            .login-header,
+            .login-content,
+            .login-footer {
+                padding: var(--spacing-lg);
+            }
+            
+            .login-logo h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</body>
+</html>
